@@ -1,0 +1,83 @@
+% The template is adapted for CS229 project proposal
+\documentclass{article}
+
+\usepackage[preprint]{cs229}
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{amsmath}
+\usepackage{fancyhdr}       % for headers and footers
+\usepackage{lipsum}
+% Setup header
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyhead[C]{CS229 Project Proposal}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Custom title format for one-page document without the proposal title
+\renewcommand{\maketitle}{
+  \begin{center}
+    {\bf \large Project Title: Your Project Title Here}\\
+    \vspace{0.1cm}
+    {\bf Team Members:} Manual Cardenas, Austin Chen, Carl Liu \\
+    \vspace{0.1cm}
+    {\bf Emails:} manuelcp@stanford.edu, austin05@stanford.edu, csliu@stanford.edu\\
+    \vspace{0.2cm}
+  \end{center}
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Motivation}
+The shift from manual programming to Large Language Model (LLM) assisted code generation introduces a critical challenge: a "performance blind spot". While current generative LLMs are proficient at producing functionally correct code, they demonstrate a severe deficiency when tasked with optimization. Empirical evidence suggests that up to 90\% of LLM-generated optimization candidates are either functionally incorrect or yield negligible performance improvements. Furthermore, static analysis reveals inherent inefficiencies, such as sub-optimal time complexity in nearly a quarter of generated code samples.   
+
+This limitation stems from the inherent, pattern-matching nature of LLMs, which lack the ability to verify output behavior or benchmark real-world performance against actual hardware workloads.   
+
+The goal of this project is to overcome this fundamental constraint by transitioning LLMs from passive code generators to autonomous, agentic optimizers. We propose a framework where the model iteratively refines its code based on measurable, execution-driven performance feedback, achieving “speed-of-light code” that is currently only accessible to highly specialized human engineers. 
+
+\section{Methods}
+To achieve continuous, execution-guided improvement, we will implement a closed-loop Policy Optimization framework driven by a dense, performance-based reward signal. This approach is necessary because code optimization is a continuous, system-dependent goal that cannot be mastered through static training data alone.
+
+
+Our methodology is based on the core principles of Reinforcement Learning (RL), where the Language Model acts as an Agent that learns through trial-and-error interaction with a real environment. This learning process proceeds through an iterative loop:
+\begin{itemize}
+    \item Code Generation (Action): The Agent generates a candidate code solution (e.g., an optimized CUDA function or a Rust translation) based on the current task prompt.
+    \item Execution and Measurement (Environment): The generated code is immediately passed to a specialized, sandboxed environment where it is compiled, executed, and rigorously profiled on the target hardware (e.g., a GPU).
+    \item Reward Calculation (Feedback): Based on the measured outcome—specifically, functional correctness and execution speed—the environment calculates a precise numerical Reward Score.
+    \item Policy Update (Learning): The Agent uses this reward score to adjust its internal policy (its likelihood of generating certain tokens or optimization patterns).Positive rewards increase the probability of repeating the successful code generation strategies, driving the policy toward measurable performance peaks.
+\end{itemize}
+This tight, measurable feedback signal is key to overcoming the "performance blind spot" of standard LLMs.
+
+\section{Intended Experiments}
+The agent will be initialized with Supervised Fine-Tuning (SFT) on high-quality code examples (e.g., DeepSeek-Coder variants fine-tuned on specialized domain data) \cite{shao2024}. The final policy will be evaluated on a hold-out set of tasks.
+\begin{itemize}
+  \item Evaluation Datasets: Utilize gold-standard performance benchmarks like KernelBench (Level 1 \& 2) \cite{kernelbench2025} for foundational optimization tasks (GPU kernels) and ComputeEval \cite{computeeval} for evaluating generalization to parallel programming concepts (e.g., memory management, thread synchronization).
+  \item Baselines: Performance will be rigorously benchmarked against the SFT-only model, commercial optimization frameworks (e.g., torch.compile() \cite{torchcompile}), and leading open-source LLMs in a zero-shot setting.
+  \item Success Metrics:
+  \begin{itemize}
+    \item Median Speedup Ratio: The central metric of success, quantified as the median improvement in wallclock time over the unoptimized baseline on test tasks.
+    \item Pass@K Robustness: Measures the probability that at least one highly performant, functionally correct solution is generated within a sample size of K attempts, demonstrating the stability and robustness of the learned policy.
+  \end{itemize}
+\end{itemize}
+
+\section{Team Contributions}
+\begin{itemize}
+    \item \textbf{Austin Chen}: Responsible for the implementation of the RL framework and the training infrastructure.
+    \item \textbf{Manuel Cardenas}: Responsible for the evaluation of the model and the design of the experiments.
+    \item \textbf{Carl Liu}: Responsible for setting up the environment and the evaluation of the model.
+\end{itemize}
+
+% References
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{reference}
+
+
+\end{document}
