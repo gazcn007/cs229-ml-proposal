@@ -62,11 +62,9 @@ The agent will be initialized with Supervised Fine-Tuning (SFT) on high-quality 
   \item Evaluation Datasets: Utilize gold-standard performance benchmarks like KernelBench (Level 1 \& 2) \cite{kernelbench2025} for foundational optimization tasks (GPU kernels) and ComputeEval \cite{computeeval} for evaluating generalization to parallel programming concepts (e.g., memory management, thread synchronization).
   \item Baselines: Performance will be rigorously benchmarked against the SFT-only model, commercial optimization frameworks (e.g., torch.compile() \cite{torchcompile}), and leading open-source LLMs in a zero-shot setting.
   \item Success Metrics:
-  \begin{itemize}
-    \item Median Speedup Ratio: The central metric of success, quantified as the median improvement in wallclock time over the unoptimized baseline on test tasks.
-    \item Pass@K Robustness: Measures the probability that at least one highly performant, functionally correct solution is generated within a sample size of K attempts, demonstrating the stability and robustness of the learned policy.
-  \end{itemize}
+  The primary measure of success will be the median speedup ratio, which reflects how much faster the optimized code runs compared to the original, unoptimized version across the test set. In addition, we will assess robustness by checking, for each task, whether at least one high-performing and correct solution is found within a fixed number of attempts (K). This gives a sense of how reliably the system can produce strong results, not just in isolated cases but consistently across multiple trials.
 \end{itemize}
+We will also need A100 GPUs to run the experiments, as free-tier Google Colab will not be able to handle the compute requirements.
 
 \section{Team Contributions}
 \begin{itemize}
